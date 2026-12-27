@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BSNL Project | Todo</title>
+  <style>
+    :root {
+      --navy: #18243f;
+      --blue: #6c63ff;
+      --blue-dark: #5046d8;
+      --ink: #252d44;
+      --muted: #7d8499;
+      --line: #e8e8f3;
+      --surface: #ffffff;
+      --background: #f7f7fc;
+      --success: #20b486;
+      --danger: #e85d75;
+      --accent: #ff9f43;
+      --soft-blue: #eeedff;
+      --soft-green: #e9f8f2;
+      --soft-orange: #fff2e5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .navbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: var(--navy);
+      color:rgb(242, 87, 20);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: transparent;
+      color: #cbd4e6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-button,
+    .menu-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card,
+    .todo-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(27, 39, 71, 0.04);
+    }
+
+    .summary-card {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .summary-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--soft-blue);
+      color: var(--blue);
+    }
+
+    .summary-icon.success {
+      background: var(--soft-green);
+      color: var(--success);
+    }
+
+    .summary-icon.pending {
+      background: var(--soft-orange);
+      color: var(--accent);
+    }
+
+    .summary-value {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .summary-label {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .todo-card {
+      overflow: hidden;
+    }
+
+    .todo-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .todo-toolbar h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .todo-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .todo-input {
+      min-width: 0;
+      height: 44px;
+      border: 1px solid #dfe6f1;
+      border-radius: 9px;
+      padding: 0 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .todo-input:focus {
+      border-color: #93a9ec;
+      box-shadow: 0 0 0 3px #edf2ff;
+    }
+
+    .add-button {
+      height: 44px;
+      border: 0;
+      border-radius: 9px;
+      padding: 0 18px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 750;
+    }
+
+    .add-button:hover {
+      background: var(--blue-dark);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 9px;
+      background: #f1f4f9;
+    }
+
+    .filter-button {
+      border: 0;
+      border-radius: 7px;
+      padding: 7px 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter-button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(27, 39, 71, 0.08);
+    }
+
+    .todo-list {
+      margin: 0;
+      padding: 8px 22px 14px;
+      list-style: none;
+    }
+
+    .todo-item {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .todo-item:last-child {
+      border-bottom: 0;
+    }
+
+    .todo-check {
+      width: 20px;
+      height: 20px;
+      appearance: none;
+      border: 2px solid #cbd4e2;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .todo-check:checked {
+      border-color: var(--blue);
+      background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+    }
+
+    .todo-text {
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .todo-item.completed .todo-text {
+      color: #9aa5b5;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #a6b0bf;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .delete-button:hover {
+      background: #fff0f0;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 38px 20px 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .navbar {
+        height: 64px;
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        position: absolute;
+        z-index: 10;
+        top: 64px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 20px 18px;
+        background: var(--navy);
+        box-shadow: 0 12px 20px rgba(24, 35, 58, 0.16);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-button {
+        display: grid;
+      }
+
+      .icon-button {
+        display: none;
+      }
+
+      .page {
+        width: min(100% - 32px, 1180px);
+        padding-top: 28px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .summary-card {
+        min-height: 92px;
+      }
+
+      .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .todo-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .filter-group {
+        width: 100%;
+      }
+
+      .filter-button {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .brand-name {
+        display: none;
+      }
+
+      .todo-form {
+        grid-template-columns: 1fr;
+      }
+
+      .add-button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="#" aria-label="BSNL Project home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span class="brand-name">BSNL Project</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link active" href="#">Dashboard</a>
+      <a class="nav-link" href="#todo">Tasks</a>
+      <a class="nav-link" href="#">Reports</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-button" type="button" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>Good morning</h1>
+      </div>
+      <div class="date" id="currentDate"></div>
+    </header>
+
+    <section class="summary-grid" aria-label="Task summary">
+      <article class="summary-card">
+        <div class="summary-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="summary-value" id="totalCount">0</p>
+          <p class="summary-label">Total tasks</p>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon success" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8 12l3 3 5-6"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="summary-value" id="completedCount">0</p>
+          <p class="summary-label">Completed</p>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon pending" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="summary-value" id="pendingCount">0</p>
+          <p class="summary-label">Remaining</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="todo-card" id="todo">
+      <div class="todo-toolbar">
+        <h2>My tasks</h2>
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="pending">Pending</button>
+          <button class="filter-button" type="button" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <form class="todo-form" id="todoForm">
+        <input class="todo-input" id="todoInput" type="text" placeholder="Add a new task..." autocomplete="off" aria-label="New task">
+        <button class="add-button" type="submit">Add task</button>
+      </form>
+
+      <ul class="todo-list" id="todoList"></ul>
+      <div class="empty-state" id="emptyState">No tasks found.</div>
+    </section>
+  </main>
+
+  <script>
+    const storageKey = "bsnl-project-todos";
+    const todoForm = document.getElementById("todoForm");
+    const todoInput = document.getElementById("todoInput");
+    const todoList = document.getElementById("todoList");
+    const emptyState = document.getElementById("emptyState");
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    let activeFilter = "all";
+    let todos = loadTodos();
+
+    function loadTodos() {
+      try {
+        const saved = localStorage.getItem(storageKey);
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTodos() {
+      localStorage.setItem(storageKey, JSON.stringify(todos));
+    }
+
+    function escapeText(value) {
+      const element = document.createElement("span");
+      element.textContent = value;
+      return element.innerHTML;
+    }
+
+    function render() {
+      const visibleTodos = todos.filter((todo) => {
+        if (activeFilter === "pending") return !todo.completed;
+        if (activeFilter === "completed") return todo.completed;
+        return true;
+      });
+
+      todoList.innerHTML = visibleTodos.map((todo) => `
+        <li class="todo-item ${todo.completed ? "completed" : ""}" data-id="${todo.id}">
+          <input class="todo-check" type="checkbox" aria-label="Mark ${escapeText(todo.text)} as ${todo.completed ? "pending" : "complete"}" ${todo.completed ? "checked" : ""}>
+          <span class="todo-text">${escapeText(todo.text)}</span>
+          <button class="delete-button" type="button" aria-label="Delete ${escapeText(todo.text)}">&times;</button>
+        </li>
+      `).join("");
+
+      emptyState.classList.toggle("visible", visibleTodos.length === 0);
+
+      const completed = todos.filter((todo) => todo.completed).length;
+      document.getElementById("totalCount").textContent = todos.length;
+      document.getElementById("completedCount").textContent = completed;
+      document.getElementById("pendingCount").textContent = todos.length - completed;
+    }
+
+    todoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = todoInput.value.trim();
+      if (!text) {
+        todoInput.focus();
+        return;
+      }
+
+      todos.unshift({
+        id: Date.now().toString(),
+        text,
+        completed: false
+      });
+      todoInput.value = "";
+      saveTodos();
+      render();
+    });
+
+    todoList.addEventListener("change", (event) => {
+      if (!event.target.classList.contains("todo-check")) return;
+      const item = event.target.closest(".todo-item");
+      const todo = todos.find((entry) => entry.id === item.dataset.id);
+      if (!todo) return;
+      todo.completed = event.target.checked;
+      saveTodos();
+      render();
+    });
+
+    todoList.addEventListener("click", (event) => {
+      if (!event.target.classList.contains("delete-button")) return;
+      const item = event.target.closest(".todo-item");
+      todos = todos.filter((todo) => todo.id !== item.dataset.id);
+      saveTodos();
+      render();
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((entry) => entry.classList.toggle("active", entry === button));
+        render();
+      });
+    });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.getElementById("currentDate").textContent = new Intl.DateTimeFormat("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(new Date());
+
+    render();
+  </script>
+</body>
+</html>
