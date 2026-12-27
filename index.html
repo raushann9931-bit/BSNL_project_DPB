@@ -22,6 +22,45 @@
       --soft-orange: #fff2e5;
     }
 
+    @keyframes fade-down {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes item-in {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes count-pop {
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -41,6 +80,8 @@
 
     button {
       cursor: pointer;
+      transition: color 180ms ease, background-color 180ms ease,
+        border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
     }
 
     .navbar {
@@ -51,6 +92,7 @@
       padding: 0 48px;
       background: var(--navy);
       color:rgb(242, 87, 20);
+      animation: fade-down 500ms ease-out both;
     }
 
     .brand {
@@ -73,6 +115,12 @@
       background: #fff;
       color: var(--blue);
       font-size: 20px;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-8deg) scale(1.05);
+      box-shadow: 0 8px 18px rgba(108, 99, 255, 0.28);
     }
 
     .nav-links {
@@ -90,6 +138,8 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 650;
+      transition: color 180ms ease, background-color 180ms ease,
+        transform 180ms ease;
     }
 
     .nav-link:hover,
@@ -98,10 +148,61 @@
       color: #fff;
     }
 
+    .nav-link:hover {
+      transform: translateY(-1px);
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .section-navbar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 0 48px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(37, 45, 68, 0.03);
+      animation: fade-down 550ms 80ms ease-out both;
+    }
+
+    .section-nav-link {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+      transition: color 180ms ease;
+    }
+
+    .section-nav-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--blue);
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+
+    .section-nav-link:hover,
+    .section-nav-link.active {
+      color: var(--blue);
+    }
+
+    .section-nav-link:hover::after,
+    .section-nav-link.active::after {
+      transform: scaleX(1);
     }
 
     .icon-button,
@@ -114,6 +215,13 @@
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.06);
       color: #fff;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .icon-button:hover,
+    .menu-button:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
     }
 
     .menu-button {
@@ -132,6 +240,7 @@
       justify-content: space-between;
       gap: 24px;
       margin-bottom: 24px;
+      animation: fade-down 550ms 100ms ease-out both;
     }
 
     .eyebrow {
@@ -176,6 +285,27 @@
       align-items: center;
       gap: 16px;
       padding: 20px;
+      animation: fade-up 520ms ease-out both;
+      transition: transform 220ms ease, box-shadow 220ms ease,
+        border-color 220ms ease;
+    }
+
+    .summary-card:nth-child(1) {
+      animation-delay: 120ms;
+    }
+
+    .summary-card:nth-child(2) {
+      animation-delay: 220ms;
+    }
+
+    .summary-card:nth-child(3) {
+      animation-delay: 320ms;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-4px);
+      border-color: #dddaf6;
+      box-shadow: 0 14px 34px rgba(53, 48, 112, 0.10);
     }
 
     .summary-icon {
@@ -204,6 +334,7 @@
       font-size: 26px;
       font-weight: 800;
       line-height: 1;
+      transition: transform 180ms ease;
     }
 
     .summary-label {
@@ -214,6 +345,7 @@
 
     .todo-card {
       overflow: hidden;
+      animation: fade-up 560ms 380ms ease-out both;
     }
 
     .todo-toolbar {
@@ -246,6 +378,8 @@
       padding: 0 14px;
       color: var(--ink);
       outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease,
+        background-color 180ms ease;
     }
 
     .todo-input:focus {
@@ -265,6 +399,12 @@
 
     .add-button:hover {
       background: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(108, 99, 255, 0.24);
+    }
+
+    .add-button:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .filter-group {
@@ -283,6 +423,13 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
+      transition: color 180ms ease, background-color 180ms ease,
+        box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .filter-button:hover {
+      color: var(--ink);
+      transform: translateY(-1px);
     }
 
     .filter-button.active {
@@ -304,6 +451,7 @@
       align-items: center;
       gap: 12px;
       border-bottom: 1px solid var(--line);
+      animation: item-in 280ms ease-out both;
     }
 
     .todo-item:last-child {
@@ -317,6 +465,17 @@
       border: 2px solid #cbd4e2;
       border-radius: 6px;
       background: #fff;
+      transition: transform 160ms ease, border-color 160ms ease,
+        background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .todo-check:hover {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--soft-blue);
+    }
+
+    .todo-check:active {
+      transform: scale(0.88);
     }
 
     .todo-check:checked {
@@ -327,6 +486,8 @@
     .todo-text {
       overflow-wrap: anywhere;
       font-size: 14px;
+      transition: color 200ms ease, opacity 200ms ease,
+        text-decoration-color 200ms ease;
     }
 
     .todo-item.completed .todo-text {
@@ -343,11 +504,14 @@
       color: #a6b0bf;
       font-size: 20px;
       line-height: 1;
+      transition: color 180ms ease, background-color 180ms ease,
+        transform 180ms ease;
     }
 
     .delete-button:hover {
       background: #fff0f0;
       color: var(--danger);
+      transform: rotate(8deg) scale(1.08);
     }
 
     .empty-state {
@@ -368,6 +532,23 @@
         padding: 0 20px;
       }
 
+      .section-navbar {
+        height: 50px;
+        gap: 22px;
+        overflow-x: auto;
+        padding: 0 20px;
+        scrollbar-width: none;
+      }
+
+      .section-navbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .section-nav-link {
+        height: 50px;
+        flex: 0 0 auto;
+      }
+
       .nav-links {
         position: absolute;
         z-index: 10;
@@ -385,6 +566,7 @@
 
       .nav-links.open {
         display: flex;
+        animation: fade-down 220ms ease-out both;
       }
 
       .menu-button {
@@ -442,6 +624,17 @@
         width: 100%;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -470,6 +663,13 @@
         </svg>
       </button>
     </div>
+  </nav>
+
+  <nav class="section-navbar" aria-label="Workspace sections">
+    <a class="section-nav-link active" href="#">Overview</a>
+    <a class="section-nav-link" href="#todo" data-section-filter="all">My Tasks</a>
+    <a class="section-nav-link" href="#todo" data-section-filter="pending">Pending</a>
+    <a class="section-nav-link" href="#todo" data-section-filter="completed">Completed</a>
   </nav>
 
   <main class="page">
@@ -549,6 +749,7 @@
     const todoList = document.getElementById("todoList");
     const emptyState = document.getElementById("emptyState");
     const filterButtons = document.querySelectorAll(".filter-button");
+    const sectionNavLinks = document.querySelectorAll(".section-nav-link");
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
     let activeFilter = "all";
@@ -573,6 +774,12 @@
       return element.innerHTML;
     }
 
+    function animateCount(element) {
+      element.style.animation = "none";
+      void element.offsetWidth;
+      element.style.animation = "count-pop 260ms ease-out";
+    }
+
     function render() {
       const visibleTodos = todos.filter((todo) => {
         if (activeFilter === "pending") return !todo.completed;
@@ -591,9 +798,14 @@
       emptyState.classList.toggle("visible", visibleTodos.length === 0);
 
       const completed = todos.filter((todo) => todo.completed).length;
-      document.getElementById("totalCount").textContent = todos.length;
-      document.getElementById("completedCount").textContent = completed;
-      document.getElementById("pendingCount").textContent = todos.length - completed;
+      const totalCount = document.getElementById("totalCount");
+      const completedCount = document.getElementById("completedCount");
+      const pendingCount = document.getElementById("pendingCount");
+
+      totalCount.textContent = todos.length;
+      completedCount.textContent = completed;
+      pendingCount.textContent = todos.length - completed;
+      [totalCount, completedCount, pendingCount].forEach(animateCount);
     }
 
     todoForm.addEventListener("submit", (event) => {
@@ -636,6 +848,24 @@
       button.addEventListener("click", () => {
         activeFilter = button.dataset.filter;
         filterButtons.forEach((entry) => entry.classList.toggle("active", entry === button));
+        sectionNavLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.sectionFilter === activeFilter);
+        });
+        render();
+      });
+    });
+
+    sectionNavLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        sectionNavLinks.forEach((entry) => entry.classList.toggle("active", entry === link));
+
+        const sectionFilter = link.dataset.sectionFilter;
+        if (!sectionFilter) return;
+
+        activeFilter = sectionFilter;
+        filterButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.filter === activeFilter);
+        });
         render();
       });
     });
