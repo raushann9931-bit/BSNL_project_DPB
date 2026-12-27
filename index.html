@@ -228,6 +228,232 @@
       display: none;
     }
 
+    .share-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 0 13px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .share-button:hover {
+      background: var(--blue-dark);
+      transform: translateY(-2px);
+    }
+
+    .share-status {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: 24px;
+      max-width: min(360px, calc(100vw - 32px));
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 10px 30px rgba(27, 39, 71, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .share-status.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .share-dialog-backdrop {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.56);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .share-dialog-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .share-dialog-backdrop[hidden] {
+      display: none;
+    }
+
+    .share-dialog {
+      width: min(460px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      background: var(--surface);
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 180ms ease;
+    }
+
+    .share-dialog-backdrop.open .share-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .share-dialog-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .share-dialog h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .share-description {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .share-close {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 8px;
+      background: #f1f3f8;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .share-link-label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .share-link-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .share-link-anchor {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 10px;
+      background: var(--background);
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .share-link-anchor:hover {
+      border-color: var(--blue);
+      background: var(--soft-blue);
+    }
+
+    .share-link-anchor:focus-visible {
+      outline: 3px solid rgba(108, 99, 255, 0.3);
+      outline-offset: 2px;
+    }
+
+    .copy-link-button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 14px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .copy-link-button:hover {
+      background: var(--blue-dark);
+    }
+
+    .share-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .share-divider::before,
+    .share-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .social-share-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .social-share-link {
+      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 180ms ease, border-color 180ms ease,
+        background-color 180ms ease;
+    }
+
+    .social-share-link:hover {
+      transform: translateY(-2px);
+      border-color: #d7d2ff;
+      background: var(--soft-blue);
+    }
+
+    .social-share-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
     .page {
       width: min(1180px, calc(100% - 48px));
       margin: 0 auto;
@@ -257,6 +483,33 @@
       font-size: clamp(28px, 4vw, 40px);
       line-height: 1.1;
       letter-spacing: -1px;
+    }
+
+    .welcome-name {
+      background: linear-gradient(110deg, var(--blue), #b05de8 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .welcome-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 11px 0 0;
+      border: 1px solid #e6e2ff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      background: linear-gradient(100deg, #f1efff, #fff4ea);
+      color: #665da1;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .welcome-note::before {
+      content: "✦";
+      color: var(--accent);
+      font-size: 14px;
     }
 
     .date {
@@ -577,6 +830,15 @@
         display: none;
       }
 
+      .share-button {
+        min-height: 38px;
+        padding: 0 10px;
+      }
+
+      .share-button .share-label {
+        display: none;
+      }
+
       .page {
         width: min(100% - 32px, 1180px);
         padding-top: 28px;
@@ -651,6 +913,15 @@
     </div>
 
     <div class="nav-actions">
+      <button class="share-button" id="shareButton" type="button" aria-label="Share this page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path>
+        </svg>
+        <span class="share-label">Share</span>
+      </button>
       <button class="icon-button" type="button" aria-label="Notifications">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
@@ -675,8 +946,9 @@
   <main class="page">
     <header class="page-header">
       <div>
-        <p class="eyebrow">Workspace</p>
-        <h1>Good morning</h1>
+        <p class="eyebrow">Your workspace</p>
+        <h1>Welcome, <span class="welcome-name">Raushan</span>!</h1>
+        <p class="welcome-note">This is an experiment commit — thanks for stopping by.</p>
       </div>
       <div class="date" id="currentDate"></div>
     </header>
@@ -742,6 +1014,41 @@
     </section>
   </main>
 
+  <div class="share-dialog-backdrop" id="shareDialogBackdrop">
+    <section class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="shareDialogTitle" aria-describedby="shareDialogDescription">
+      <div class="share-dialog-header">
+        <h2 id="shareDialogTitle">Share this page</h2>
+        <button class="share-close" id="closeShareDialog" type="button" aria-label="Close share options">&times;</button>
+      </div>
+      <p class="share-description" id="shareDialogDescription">Copy this page link or choose an app to share it. Your tasks stay in this browser.</p>
+      <span class="share-link-label">Page link</span>
+      <div class="share-link-row">
+        <a class="share-link-anchor" id="shareLinkAnchor" target="_blank" rel="noopener noreferrer" aria-label="Open the shareable page link"></a>
+        <button class="copy-link-button" id="copyLinkButton" type="button">Copy link</button>
+      </div>
+      <div class="share-divider">Share using</div>
+      <div class="social-share-links">
+        <a class="social-share-link" id="whatsappShareLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="social-share-icon" aria-hidden="true">W</span>
+          <span>WhatsApp</span>
+        </a>
+        <a class="social-share-link" id="facebookShareLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="social-share-icon" aria-hidden="true">f</span>
+          <span>Facebook</span>
+        </a>
+        <a class="social-share-link" id="linkedinShareLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span class="social-share-icon" aria-hidden="true">in</span>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-share-link" id="emailShareLink" href="#">
+          <span class="social-share-icon" aria-hidden="true">@</span>
+          <span>Email</span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <div class="share-status" id="shareStatus" role="status" aria-live="polite"></div>
+
   <script>
     const storageKey = "bsnl-project-todos";
     const todoForm = document.getElementById("todoForm");
@@ -752,7 +1059,14 @@
     const sectionNavLinks = document.querySelectorAll(".section-nav-link");
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
+    const shareButton = document.getElementById("shareButton");
+    const shareDialogBackdrop = document.getElementById("shareDialogBackdrop");
+    const shareLinkAnchor = document.getElementById("shareLinkAnchor");
+    const copyLinkButton = document.getElementById("copyLinkButton");
+    const shareStatus = document.getElementById("shareStatus");
     let activeFilter = "all";
+    let shareStatusTimer;
+    let currentShareUrl = "";
     let todos = loadTodos();
 
     function loadTodos() {
@@ -778,6 +1092,69 @@
       element.style.animation = "none";
       void element.offsetWidth;
       element.style.animation = "count-pop 260ms ease-out";
+    }
+
+    function showShareStatus(message) {
+      shareStatus.textContent = message;
+      shareStatus.classList.add("visible");
+      window.clearTimeout(shareStatusTimer);
+      shareStatusTimer = window.setTimeout(() => {
+        shareStatus.classList.remove("visible");
+      }, 3000);
+    }
+
+    function openShareDialog() {
+      const pageUrl = window.location.href;
+      currentShareUrl = pageUrl;
+      const shareText = `Take a look at my BSNL Project task dashboard: ${pageUrl}`;
+      shareLinkAnchor.href = pageUrl;
+      shareLinkAnchor.textContent = pageUrl;
+      document.getElementById("whatsappShareLink").href =
+        `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      document.getElementById("facebookShareLink").href =
+        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+      document.getElementById("linkedinShareLink").href =
+        `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(pageUrl)}`;
+      document.getElementById("emailShareLink").href =
+        `mailto:?subject=${encodeURIComponent(document.title)}&body=${encodeURIComponent(shareText)}`;
+      shareDialogBackdrop.hidden = false;
+      requestAnimationFrame(() => shareDialogBackdrop.classList.add("open"));
+      copyLinkButton.focus();
+    }
+
+    function closeShareDialog() {
+      shareDialogBackdrop.classList.remove("open");
+      window.setTimeout(() => {
+        if (!shareDialogBackdrop.classList.contains("open")) {
+          shareDialogBackdrop.hidden = true;
+        }
+      }, 180);
+      shareButton.focus();
+    }
+
+    async function copyShareLink() {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error("Clipboard API unavailable");
+        }
+        await navigator.clipboard.writeText(currentShareUrl);
+        showShareStatus("Page link copied to clipboard.");
+      } catch {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = currentShareUrl;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.left = "-9999px";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+        if (copied) {
+          showShareStatus("Page link copied to clipboard.");
+        } else {
+          showShareStatus("Copy failed. Select the blue page link and copy it.");
+        }
+      }
     }
 
     function render() {
@@ -873,6 +1250,16 @@
     menuButton.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    shareButton.addEventListener("click", openShareDialog);
+    document.getElementById("closeShareDialog").addEventListener("click", closeShareDialog);
+    copyLinkButton.addEventListener("click", copyShareLink);
+    shareDialogBackdrop.addEventListener("click", (event) => {
+      if (event.target === shareDialogBackdrop) closeShareDialog();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !shareDialogBackdrop.hidden) closeShareDialog();
     });
 
     document.getElementById("currentDate").textContent = new Intl.DateTimeFormat("en-IN", {
